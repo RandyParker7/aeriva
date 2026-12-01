@@ -301,7 +301,10 @@ function PredictionPage() {
       <header className="prediction-page-header">
         <h1 className="header">Prediction</h1>
         <p className="prediction-intro">
-          Pantau kondisi kualitas udara dan meteorologi terkini di kota pemantauan.
+          Pantau kondisi kualitas udara dan meteorologi terkini di kota
+          pemantauan. Data pada peta mengikuti marker yang dipilih, sedangkan
+          prediksi memperkirakan polutan terpilih satu jam ke depan untuk kota
+          yang dipilih.
         </p>
       </header>
 

@@ -466,6 +466,83 @@
   margin-top: 6px;
 }
 
+.information-pollutant-ranges {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f5;
+}
+
+.information-pollutant-ranges h3 {
+  color: #273240;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.information-pollutant-ranges > p {
+  margin-top: 5px;
+  color: #7b8494;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.information-pollutant-range-levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.information-pollutant-range-level {
+  display: flex;
+  min-height: 48px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid;
+  border-radius: 8px;
+  color: #111827;
+}
+
+.information-pollutant-range-level span {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.information-pollutant-range-level strong {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.information-pollutant-range-level--good {
+  border-color: #00e400;
+  background: #00e400;
+}
+
+.information-pollutant-range-level--moderate {
+  border-color: #ffff00;
+  background: #ffff00;
+}
+
+.information-pollutant-range-level--unhealthy {
+  border-color: #ff7e00;
+  background: #ff7e00;
+}
+
+.information-pollutant-range-level--veryUnhealthy {
+  border-color: #ff0000;
+  background: #ff0000;
+}
+
+.information-pollutant-range-level--hazardous {
+  border-color: #8f3f97;
+  background: #8f3f97;
+  color: #ffffff;
+}
+
 .information-scenario-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

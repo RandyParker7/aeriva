@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { getPollutantUnit } from '../utils/pollutants'
+import { getAirQualityRanges } from '../utils/airQuality'
 import './InformationPage.css'
+
+const concentrationFormatter = new Intl.NumberFormat('id-ID', {
+  maximumFractionDigits: 1,
+})
 
 const pollutants = [
   {
@@ -60,12 +65,11 @@ const scenarios = [
     type: '21 fitur input',
     features: [
       '3 nilai historis polutan: 1, 2, dan 3 jam sebelumnya',
-      'Suhu, kelembapan, curah hujan, dan tekanan udara',
-      'Kecepatan serta arah angin',
-      'Setiap variabel cuaca menggunakan riwayat 1, 2, dan 3 jam',
+      'Suhu, kelembapan, curah hujan, tekanan udara, kecepatan angin, arah angin',
+      'Setiap variabel cuaca menggunakan riwayat 1, 2, dan 3 jam sebelum',
     ],
     note:
-      'Skenario ini menambahkan konteks meteorologi; hasilnya tidak selalu lebih akurat.',
+      'Skenario ini menambahkan variabel meteorologi untuk melihat pengaruh cuaca terhadap konsentrasi polutan.',
   },
 ]
 
@@ -414,6 +418,33 @@ function InformationPage() {
             <p id="pollutant-modal-description">
               {selectedPollutant.description}
             </p>
+            <section
+              className="information-pollutant-ranges"
+              aria-labelledby="pollutant-ranges-title"
+            >
+              <h3 id="pollutant-ranges-title">Rentang konsentrasi</h3>
+              <p>
+                Batas atas termasuk dalam rentang, nilai di atas batas terakhir
+                masuk kategori Berbahaya.
+              </p>
+              <div className="information-pollutant-range-levels">
+                {getAirQualityRanges(selectedPollutant.symbol).map((range) => (
+                  <div
+                    className={`information-pollutant-range-level information-pollutant-range-level--${range.key}`}
+                    key={range.key}
+                  >
+                    <span>{range.label}</span>
+                    <strong>
+                      {range.max === null
+                        ? `> ${concentrationFormatter.format(range.min)}`
+                        : range.min === 0
+                          ? `0–${concentrationFormatter.format(range.max)}`
+                          : `> ${concentrationFormatter.format(range.min)}–${concentrationFormatter.format(range.max)}`}
+                    </strong>
+                  </div>
+                ))}
+              </div>
+            </section>
           </section>
         </div>
       )}

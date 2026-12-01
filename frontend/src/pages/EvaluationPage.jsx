@@ -18,6 +18,33 @@ const metricDefinitions = [
   { key: 'r2', label: 'R²', description: 'Koefisien determinasi' },
 ]
 
+const metricGuides = [
+  {
+    key: 'mae',
+    label: 'MAE',
+    description:
+      'Rata-rata selisih absolut prediksi terhadap nilai aktual, dalam satuan polutan. Lebih kecil umumnya lebih baik.',
+  },
+  {
+    key: 'mape',
+    label: 'MAPE',
+    description:
+      'Rata-rata kesalahan dalam persentase. Lebih kecil umumnya lebih baik; tafsirkan hati-hati jika nilai aktual mendekati nol.',
+  },
+  {
+    key: 'rmse',
+    label: 'RMSE',
+    description:
+      'Mengukur kesalahan dalam satuan polutan dan lebih sensitif terhadap kesalahan besar. Lebih kecil umumnya lebih baik.',
+  },
+  {
+    key: 'r2',
+    label: 'R²',
+    description:
+      'Menunjukkan kesesuaian pola data. Mendekati 1 lebih baik; nilai negatif lebih buruk daripada pembanding rata-rata.',
+  },
+]
+
 function formatMetric(value, key) {
   if (value === null || value === undefined || !Number.isFinite(value)) {
     return 'Tidak tersedia'
@@ -321,7 +348,11 @@ function EvaluationPage() {
   const [optionsError, setOptionsError] = useState('')
   const [evaluationError, setEvaluationError] = useState('')
   const [evaluationResult, setEvaluationResult] = useState(null)
+  const [activeMetric, setActiveMetric] = useState('mae')
   const evaluationResultsRef = useRef(null)
+  const activeMetricGuide = metricGuides.find(
+    (guide) => guide.key === activeMetric,
+  )
   const currentWib = getWibDateTimeParts(currentTime.toISOString())
   const evaluationHourMax = evaluationDate === currentWib.date
     ? currentWib.hour
@@ -372,7 +403,33 @@ function EvaluationPage() {
         item.scenario === scenario,
     ),
   )
-  
+
+  function handleMetricTabKeyDown(event) {
+    const currentIndex = metricGuides.findIndex(
+      (guide) => guide.key === activeMetric,
+    )
+    let nextIndex
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % metricGuides.length
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + metricGuides.length) % metricGuides.length
+    } else if (event.key === 'Home') {
+      nextIndex = 0
+    } else if (event.key === 'End') {
+      nextIndex = metricGuides.length - 1
+    } else {
+      return
+    }
+
+    event.preventDefault()
+    const nextGuide = metricGuides[nextIndex]
+    setActiveMetric(nextGuide.key)
+    event.currentTarget.parentElement
+      ?.querySelector(`[data-metric-tab="${nextGuide.key}"]`)
+      ?.focus()
+  }
+
   useEffect(() => {
     if (evaluationResult) {
       evaluationResultsRef.current?.scrollIntoView({
@@ -419,7 +476,8 @@ function EvaluationPage() {
         <h1>Evaluation</h1>
         <p>
           Bandingkan performa model Skenario 1 dan Skenario 2 dengan data aktual pada 24 jam
-          hingga waktu yang dipilih.
+          hingga waktu yang dipilih. Skenario 1 memakai riwayat polutan; Skenario 2
+          menambahkan data meteorologi.
         </p>
       </header>
 
@@ -556,6 +614,47 @@ function EvaluationPage() {
               {evaluationResult.points.length} titik data
             </span>
           </div>
+
+          <section
+            className="evaluation-metric-info"
+            aria-labelledby="evaluation-metric-info-title"
+          >
+            <h2 id="evaluation-metric-info-title">
+              Informasi Metrik Evaluasi
+            </h2>
+            <div
+              className="evaluation-metric-tabs"
+              role="tablist"
+              aria-label="Pilih metrik evaluasi"
+            >
+              {metricGuides.map((guide) => (
+                <button
+                  className={activeMetric === guide.key ? 'active' : ''}
+                  id={`evaluation-metric-tab-${guide.key}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeMetric === guide.key}
+                  aria-controls="evaluation-metric-panel"
+                  tabIndex={activeMetric === guide.key ? 0 : -1}
+                  data-metric-tab={guide.key}
+                  key={guide.key}
+                  onClick={() => setActiveMetric(guide.key)}
+                  onKeyDown={handleMetricTabKeyDown}
+                >
+                  {guide.label}
+                </button>
+              ))}
+            </div>
+            <div
+              className="evaluation-metric-panel"
+              id="evaluation-metric-panel"
+              role="tabpanel"
+              aria-labelledby={`evaluation-metric-tab-${activeMetricGuide.key}`}
+              tabIndex={0}
+            >
+              <p>{activeMetricGuide.description}</p>
+            </div>
+          </section>
 
           <div className="evaluation-metrics">
             {['S1', 'S2'].map((scenario) => (

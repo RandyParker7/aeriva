@@ -235,6 +235,71 @@
   line-height: 1.6;
 }
 
+.evaluation-metric-info {
+  padding: 18px 20px;
+  border: 1px solid #e5e8ef;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.evaluation-metric-info h2 {
+  color: #273240;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.evaluation-metric-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.evaluation-metric-tabs button {
+  min-width: 62px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #667085;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.evaluation-metric-tabs button:hover {
+  background: #f7f8ff;
+  color: #4f5fbe;
+}
+
+.evaluation-metric-tabs button.active {
+  border-color: #e1e5fb;
+  background: #eef0ff;
+  color: #4f5fbe;
+}
+
+.evaluation-metric-tabs button:focus-visible {
+  outline: 2px solid rgba(90, 106, 207, 0.35);
+  outline-offset: 2px;
+}
+
+.evaluation-metric-panel {
+  padding-top: 11px;
+  color: #596579;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.evaluation-metric-panel:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid rgba(90, 106, 207, 0.25);
+  outline-offset: 3px;
+}
+
 .evaluation-chart-unit {
   padding: 5px 9px;
   border-radius: 7px;

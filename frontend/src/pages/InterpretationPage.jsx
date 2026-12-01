@@ -15,12 +15,13 @@ const scenarios = [
   {
     id: 'S1',
     name: 'Skenario 1',
-    description: 'Data Historis Polutan',
+    description: 'Data Riwayat polutan 1, 2, dan 3 jam sebelum waktu prediksi',
   },
   {
     id: 'S2',
     name: 'Skenario 2',
-    description: 'Data Historis Polutan + Meteorologi',
+    description:
+      'Data Riwayat polutan dan meteorologi',
   },
 ]
 
@@ -510,6 +511,14 @@ function InterpretationPage() {
           <div className="prediction-form-heading">
             <h2>Parameter prediksi</h2>
           </div>
+          {predictionTimeRange && (
+            <p className="prediction-message">
+              Data model tersedia dari{' '}
+              {formatUtcDateTimeInWib(predictionTimeRange.min)} hingga{' '}
+              {formatUtcDateTimeInWib(predictionTimeRange.max)} WIB. Pilihan jam
+              akan menyesuaikan tanggal dan rentang data tersebut.
+            </p>
+          )}
           <div className="prediction-fields">
             <label className="prediction-field" htmlFor="prediction-date">
               <span>Tanggal prediksi</span>

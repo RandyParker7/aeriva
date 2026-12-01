@@ -56,6 +56,36 @@ const pollutantThresholds = {
   },
 }
 
+const qualityLevels = [
+  { key: 'good', label: 'Baik', threshold: 'good' },
+  { key: 'moderate', label: 'Sedang', threshold: 'moderate' },
+  { key: 'unhealthy', label: 'Tidak Sehat', threshold: 'unhealthy' },
+  {
+    key: 'veryUnhealthy',
+    label: 'Sangat Tidak Sehat',
+    threshold: 'veryUnhealthy',
+  },
+]
+
+export function getAirQualityRanges(pollutant) {
+  const thresholds = pollutantThresholds[pollutant]
+
+  if (!thresholds) {
+    return null
+  }
+
+  let min = 0
+  const ranges = qualityLevels.map((level) => {
+    const max = thresholds[level.threshold]
+    const range = { key: level.key, label: level.label, min, max }
+    min = max
+    return range
+  })
+
+  ranges.push({ key: 'hazardous', label: 'Berbahaya', min, max: null })
+  return ranges
+}
+
 export function getAirQualityCategory(pollutant, concentration) {
   const thresholds = pollutantThresholds[pollutant]
 
@@ -67,20 +97,10 @@ export function getAirQualityCategory(pollutant, concentration) {
     return null
   }
 
-  if (concentration <= thresholds.good) {
-    return { key: 'good', label: 'Baik' }
-  }
-
-  if (concentration <= thresholds.moderate) {
-    return { key: 'moderate', label: 'Sedang' }
-  }
-
-  if (concentration <= thresholds.unhealthy) {
-    return { key: 'unhealthy', label: 'Tidak Sehat' }
-  }
-
-  if (concentration <= thresholds.veryUnhealthy) {
-    return { key: 'veryUnhealthy', label: 'Sangat Tidak Sehat' }
+  for (const level of qualityLevels) {
+    if (concentration <= thresholds[level.threshold]) {
+      return { key: level.key, label: level.label }
+    }
   }
 
   return { key: 'hazardous', label: 'Berbahaya' }
