@@ -1,0 +1,280 @@
+.content-panel {
+  padding: 36px clamp(24px, 3vw, 48px) 40px;
+}
+
+.content-panel .page-content {
+  width: 100%;
+  max-width: 1600px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.content-panel :is(
+  .prediction-page-header,
+  .evaluation-page-header,
+  .information-page-header,
+  .about-page-header
+) h1 {
+  font-size: clamp(28px, 2.4vw, 34px);
+  line-height: 1.2;
+}
+
+.content-panel :is(
+  .prediction-intro,
+  .evaluation-page-header p,
+  .evaluation-section-heading p,
+  .evaluation-results-heading p,
+  .information-page-header > p,
+  .information-opening-content > p,
+  .information-scenario-card > p,
+  .information-method-copy > p,
+  .information-method-note p,
+  .information-manual-copy p,
+  .about-page-header p,
+  .about-section-header > p,
+  .about-author-copy > p
+) {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.content-panel :is(
+  .prediction-module-heading h2,
+  .current-conditions-header h2,
+  .evaluation-section-heading h2,
+  .evaluation-results-heading h2,
+  .evaluation-metric-info h2,
+  .information-card-heading h2,
+  .information-section-heading h2,
+  .information-method h2,
+  .about-author-copy h2,
+  .about-section-header h2
+) {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.content-panel :is(
+  .prediction-form-heading h2,
+  .prediction-previous-hour h2,
+  .prediction-result h2,
+  .prediction-shap-heading h2,
+  .evaluation-scenario-card h3,
+  .evaluation-insight-card h3,
+  .information-scenario-card h3,
+  .information-method-note h3,
+  .information-tutorial-step h3,
+  .information-manual-copy h2,
+  .about-supervisor-card h3,
+  .interpretation-page .prediction-shap-guide h3,
+  .interpretation-page .prediction-shap-results-heading h3,
+  .interpretation-history-heading h2
+) {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.content-panel :is(.prediction-field, .evaluation-field) {
+  font-size: 14px;
+}
+
+.content-panel :is(
+  .prediction-field input,
+  .prediction-field select,
+  .evaluation-field input,
+  .evaluation-field select
+) {
+  min-height: 46px;
+  font-size: 16px;
+}
+
+.content-panel :is(
+  .scenario-name,
+  .scenario-description,
+  .prediction-message,
+  .prediction-loading,
+  .prediction-result-label,
+  .prediction-result-meta,
+  .prediction-result-date,
+  .prediction-result p + p,
+  .next-hour-prediction-result > span:not(.air-quality-category),
+  .next-hour-prediction-result p,
+  .next-hour-prediction-flow-label,
+  .next-hour-prediction-flow-label strong,
+  .prediction-shap-heading p,
+  .prediction-shap-feature,
+  .prediction-shap-feature > span,
+  .prediction-shap-impact,
+  .prediction-shap-baseline,
+  .conditions-location-prompt,
+  .conditions-status,
+  .conditions-loading,
+  .condition-label,
+  .condition-value span,
+  .current-conditions-coordinates,
+  .current-conditions-source,
+  .current-conditions-update-label,
+  .current-conditions-update-datetime,
+  .evaluation-message,
+  .evaluation-metric-panel,
+  .evaluation-insight-card p,
+  .evaluation-legend-item,
+  .evaluation-data-note,
+  .information-card-heading p,
+  .information-pollutants li,
+  .information-city-list li,
+  .information-pollutant-name,
+  .information-pollutant-unit,
+  .information-pollutant-ranges > p,
+  .information-pollutant-range-level span,
+  .information-pollutant-range-level strong,
+  .information-scenario-features li,
+  .information-method-note p,
+  .information-tutorial-step p,
+  .information-tutorial-note,
+  .about-supervisor-role,
+  .interpretation-page .prediction-shap-guide p,
+  .interpretation-page .prediction-shap-results-heading p,
+  .interpretation-history-heading p,
+  .interpretation-history-empty,
+  .interpretation-history-legend
+) {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.content-panel :is(
+  .prediction-shap-feature > span,
+  .prediction-shap-impact,
+  .prediction-shap-baseline,
+  .prediction-shap-eyebrow,
+  .air-quality-category,
+  .current-conditions-eyebrow,
+  .conditions-map .leaflet-control-attribution,
+  .current-conditions-meta-label,
+  .current-conditions-place strong,
+  .evaluation-point-count,
+  .evaluation-metric span,
+  .evaluation-chart-unit,
+  .evaluation-metric-tabs button,
+  .information-eyebrow,
+  .information-opening-badge,
+  .information-opening-highlights span,
+  .information-pollutant-unit,
+  .information-pollutant-range-level span,
+  .information-pollutant-range-level strong,
+  .information-scenario-type,
+  .information-scenario-card .information-scenario-note,
+  .information-tutorial-number,
+  .information-manual-format,
+  .about-eyebrow,
+  .about-supervisor-number,
+  .install-help-dialog h2,
+  .install-help-intro,
+  .install-help-platform h3,
+  .install-help-platform p,
+  .install-help-note,
+  .interpretation-page .prediction-shap-eyebrow,
+  .interpretation-page .prediction-shap-legend-item p,
+  .interpretation-page .prediction-shap-lag-note p,
+  .interpretation-page .prediction-shap-results-heading > span,
+  .interpretation-page .interpretation-result-heading > div > span,
+  .interpretation-page .interpretation-result-detail > div > span,
+  .interpretation-page .interpretation-result-reading > span,
+  .interpretation-page .interpretation-result-scenario,
+  .interpretation-page .interpretation-result-value > span,
+  .interpretation-page .interpretation-history-count
+) {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.content-panel :is(
+  .prediction-button,
+  .evaluation-button,
+  .information-manual-download
+) {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.content-panel .information-opening-content h2 {
+  font-size: clamp(30px, 3.2vw, 42px);
+}
+
+.content-panel .information-opening-highlights strong {
+  font-size: 17px;
+}
+
+.content-panel :is(
+  .conditions-group h3,
+  .information-pollutant-range-level span,
+  .information-pollutant-range-level strong
+) {
+  font-size: 15px;
+}
+
+.content-panel .information-pollutant-range-level span {
+  line-height: 1.3;
+}
+
+.content-panel :is(
+  .information-pollutant-symbol,
+  .information-pollutant-name,
+  .information-pollutant-info,
+  .interpretation-page .prediction-shap-legend-item strong,
+  .interpretation-page .prediction-shap-lag-note > strong,
+  .interpretation-page .interpretation-result-details strong,
+  .interpretation-page .interpretation-result-details .interpretation-result-time
+) {
+  font-size: 14px;
+}
+
+.content-panel .evaluation-chart-label {
+  font-size: 12px;
+}
+
+.content-panel :is(
+  .interpretation-history-axis-label,
+  .interpretation-history-tooltip text,
+  .interpretation-history-tooltip .interpretation-history-tooltip-value
+) {
+  font-size: 12px;
+}
+
+.content-panel .evaluation-chart-hover .evaluation-tooltip-time,
+.content-panel .evaluation-chart-hover .evaluation-tooltip-value {
+  font-size: 9px;
+}
+
+.nav-item {
+  font-size: 15px;
+}
+
+.theme-toggle,
+.get-app-button {
+  font-size: 14px;
+}
+
+.install-help-dialog h2 {
+  font-size: 21px;
+}
+
+.install-help-intro,
+.install-help-platform p {
+  font-size: 14px;
+}
+
+.install-help-platform h3 {
+  font-size: 14px;
+}
+
+.install-help-note {
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .content-panel {
+    padding: 24px 18px 36px;
+  }
+}
