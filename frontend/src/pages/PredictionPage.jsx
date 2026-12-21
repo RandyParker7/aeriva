@@ -41,6 +41,9 @@ function PredictionPage() {
   const [isPredicting, setIsPredicting] = useState(false)
   const [predictionError, setPredictionError] = useState('')
   const [predictionResult, setPredictionResult] = useState(null)
+  const [predictionHistory, setPredictionHistory] = useState(null)
+  const [predictionHistoryError, setPredictionHistoryError] = useState('')
+  const [isLoadingPredictionHistory, setIsLoadingPredictionHistory] = useState(false)
   const [options, setOptions] = useState(null)
   const [optionsError, setOptionsError] = useState('')
   const [isLoadingOptions, setIsLoadingOptions] = useState(true)
@@ -65,6 +68,23 @@ function PredictionPage() {
         predictionResult.pollutant,
         Number(predictionResult.prediction),
       )
+    : null
+  const predictionHistoryWithErrors = predictionHistory?.filter(
+    (point) => point.errorPercentage !== null,
+  ) || []
+  const predictionHistorySummary = predictionHistory
+    ? {
+        averageError: predictionHistoryWithErrors.length
+          ? predictionHistoryWithErrors.reduce(
+              (total, point) => total + point.errorPercentage,
+              0,
+            ) / predictionHistoryWithErrors.length
+          : null,
+        averageDifference: predictionHistory.reduce(
+          (total, point) => total + point.absoluteDifference,
+          0,
+        ) / predictionHistory.length,
+      }
     : null
 
   useEffect(() => {
@@ -271,6 +291,9 @@ function PredictionPage() {
     setIsPredicting(true)
     setPredictionError('')
     setPredictionResult(null)
+    setPredictionHistory(null)
+    setPredictionHistoryError('')
+    setIsLoadingPredictionHistory(false)
 
     try {
       const response = await fetch('/api/prediction', {
@@ -289,6 +312,58 @@ function PredictionPage() {
       }
 
       setPredictionResult(data)
+
+      const historyEndTime = new Date(nextPredictionTimeIso)
+      historyEndTime.setUTCHours(historyEndTime.getUTCHours() - 1)
+      setIsLoadingPredictionHistory(true)
+
+      try {
+        const historyResponse = await fetch('/api/evaluation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            location: predictionLocation,
+            pollutant: predictionPollutant,
+            prediction_time: historyEndTime.toISOString(),
+          }),
+        })
+        const historyData = await historyResponse.json()
+
+        if (!historyResponse.ok) {
+          throw new Error(
+            historyData.detail || 'Gagal memuat evaluasi prediksi historis.',
+          )
+        }
+
+        const recentPoints = historyData.points?.slice(-5) || []
+        if (recentPoints.length !== 5) {
+          throw new Error('Data historis belum lengkap untuk lima jam terakhir.')
+        }
+
+        const predictionKey = `prediction_${data.scenario.toLowerCase()}`
+        setPredictionHistory(recentPoints.map((point) => {
+          const actual = Number(point.actual)
+          const prediction = Number(point[predictionKey])
+
+          if (!Number.isFinite(actual) || !Number.isFinite(prediction)) {
+            throw new Error('Nilai prediksi atau aktual historis tidak valid.')
+          }
+
+          return {
+            time: point.time,
+            actual,
+            prediction,
+            absoluteDifference: Math.abs(actual - prediction),
+            errorPercentage: actual === 0
+              ? null
+              : (Math.abs(actual - prediction) / Math.abs(actual)) * 100,
+          }
+        }))
+      } catch (error) {
+        setPredictionHistoryError(error.message)
+      } finally {
+        setIsLoadingPredictionHistory(false)
+      }
     } catch (error) {
       setPredictionError(error.message)
     } finally {
@@ -514,6 +589,7 @@ function PredictionPage() {
           </p>
         )}
         {predictionResult && (
+          <>
           <div
             className="next-hour-prediction-results"
             ref={predictionResultsRef}
@@ -573,6 +649,133 @@ function PredictionPage() {
               </p>
             </section>
           </div>
+          <section
+            className="next-hour-prediction-history"
+            aria-labelledby="prediction-history-title"
+          >
+            <div className="next-hour-prediction-history-heading">
+              <div>
+                <h3 id="prediction-history-title">
+                  Evaluasi prediksi 5 jam sebelumnya
+                </h3>
+              </div>
+            </div>
+            {isLoadingPredictionHistory && (
+              <p className="prediction-history-status" role="status">
+                Memuat evaluasi prediksi historis...
+              </p>
+            )}
+            {predictionHistoryError && (
+              <p className="prediction-history-status error" role="alert">
+                Evaluasi historis gagal dimuat: {predictionHistoryError}
+              </p>
+            )}
+            {predictionHistory && (
+              <>
+                {predictionHistorySummary && (
+                  <div className="prediction-history-summary" aria-label="Ringkasan evaluasi 5 jam">
+                    <div className="prediction-history-summary-item">
+                      <span>Rata-rata selisih</span>
+                      <strong>
+                        {predictionHistorySummary.averageDifference.toLocaleString('id-ID', {
+                          maximumFractionDigits: 2,
+                        })}{' '}µg/m³
+                      </strong>
+                    </div>
+                    <div className="prediction-history-summary-item">
+                      <span>Rata-rata error</span>
+                      <strong>
+                        {predictionHistorySummary.averageError === null
+                          ? '—'
+                          : `${predictionHistorySummary.averageError.toLocaleString('id-ID', {
+                              maximumFractionDigits: 2,
+                            })}%`}
+                      </strong>
+                    </div>
+                    <div className="prediction-history-summary-item">
+                      <span>Periode evaluasi</span>
+                      <strong>5 jam terakhir</strong>
+                    </div>
+                  </div>
+                )}
+                <div className="prediction-history-table-scroll">
+                  <table className="prediction-history-table">
+                    <caption>
+                      Perbandingan nilai aktual dan prediksi model untuk {predictionLocation}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Waktu (WIB)</th>
+                        <th scope="col">Aktual</th>
+                        <th scope="col">Prediksi model</th>
+                        <th scope="col">Selisih</th>
+                        <th scope="col">Error</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {predictionHistory.map((point) => {
+                        const errorLevel =
+                          point.errorPercentage === null
+                            ? 'unknown'
+                            : point.errorPercentage <= 10
+                              ? 'low'
+                              : point.errorPercentage <= 25
+                                ? 'medium'
+                                : 'high'
+
+                        return (
+                          <tr key={point.time}>
+                            <th scope="row">
+                              <span>{formatUtcDateInWib(point.time)}</span>
+                              <span className="prediction-history-time">
+                                {formatUtcTimeInWib(point.time)} WIB
+                              </span>
+                            </th>
+                            <td>
+                              <strong className="prediction-history-value">
+                                {point.actual.toLocaleString('id-ID', {
+                                  maximumFractionDigits: 2,
+                                })}
+                              </strong>
+                              <span className="prediction-history-unit"> µg/m³</span>
+                            </td>
+                            <td>
+                              <strong className="prediction-history-value">
+                                {point.prediction.toLocaleString('id-ID', {
+                                  maximumFractionDigits: 2,
+                                })}
+                              </strong>
+                              <span className="prediction-history-unit"> µg/m³</span>
+                            </td>
+                            <td>
+                              <span className="prediction-history-difference">
+                                {point.absoluteDifference.toLocaleString('id-ID', {
+                                  maximumFractionDigits: 2,
+                                })} µg/m³
+                              </span>
+                            </td>
+                            <td>
+                              {point.errorPercentage === null
+                                ? <span className="prediction-error-badge unknown">—</span>
+                                : (
+                                  <span className={`prediction-error-badge ${errorLevel}`}>
+                                    {point.errorPercentage.toLocaleString(
+                                      'id-ID',
+                                      { maximumFractionDigits: 2 },
+                                    )}%
+                                  </span>
+                                )}
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </section>
+          </>
         )}
       </section>
     </section>

@@ -7,6 +7,7 @@ import InterpretationPage from './pages/InterpretationPage'
 import EvaluationPage from './pages/EvaluationPage'
 import InformationPage from './pages/InformationPage'
 import AboutPage from './pages/AboutPage'
+import './page-typography.css'
 
 const menuItems = [
   { id: 'prediction', label: 'Prediction' },

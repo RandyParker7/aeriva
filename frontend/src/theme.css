@@ -436,6 +436,45 @@
   border-color: rgba(184, 195, 255, 0.18);
 }
 
+.app-shell.dark-mode .content-panel .next-hour-prediction-history {
+  border-color: rgba(184, 195, 255, 0.18);
+}
+
+.app-shell.dark-mode .content-panel .next-hour-prediction-history-heading h3,
+.app-shell.dark-mode .content-panel .prediction-history-table {
+  color: #e5e7eb;
+}
+
+.app-shell.dark-mode .content-panel .next-hour-prediction-history-heading p,
+.app-shell.dark-mode .content-panel .prediction-history-note,
+.app-shell.dark-mode .content-panel .prediction-history-status,
+.app-shell.dark-mode .content-panel .prediction-history-time {
+  color: #aab4c4;
+}
+
+.app-shell.dark-mode .content-panel .prediction-history-table-scroll {
+  border-color: #364256;
+  background: rgba(27, 38, 54, 0.78);
+}
+
+.app-shell.dark-mode .content-panel .prediction-history-table th,
+.app-shell.dark-mode .content-panel .prediction-history-table td {
+  border-color: #303b4d;
+}
+
+.app-shell.dark-mode .content-panel .prediction-history-table thead th {
+  background: rgba(184, 195, 255, 0.08);
+  color: #b8c3d6;
+}
+
+.app-shell.dark-mode .content-panel .prediction-history-table td:last-child {
+  color: #b8c3ff;
+}
+
+.app-shell.dark-mode .content-panel .prediction-history-status.error {
+  color: #fda29b;
+}
+
 .app-shell.dark-mode .content-panel .information-scenario-features li {
   color: #c0cad8;
 }
