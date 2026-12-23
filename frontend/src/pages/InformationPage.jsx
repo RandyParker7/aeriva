@@ -372,7 +372,7 @@ function InformationPage() {
           </div>
           <a
             className="information-manual-download"
-            href="/file/MANUAL BOOK - AERIVA.pdf"
+            href="/MANUAL BOOK - AERIVA.pdf"
             download="MANUAL BOOK - AERIVA.pdf"
           >
             <InformationIcon name="download" />
